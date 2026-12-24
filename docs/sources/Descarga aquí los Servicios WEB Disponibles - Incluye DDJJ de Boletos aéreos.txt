@@ -1,0 +1,60 @@
+
+--- PAGE 1 ---
+Servicios  
+Web 
+disponibles  
+ 
+Beta: SERVICIO EXCLUSIVO PARA PRUEBAS 
+ 
+Factura 
+ 
+ 
+https://e-beta.sunat.gob.pe/ol-ti-itcpfegem-
+beta/billService?wsdl 
+ 
+DDJJ Boletos aéreos 
+ 
+https://e-beta.sunat.gob.pe/ol-ti-tcpfegem-
+beta/billService?wsdl 
+ 
+Retenciones 
+ 
+https://e-beta.sunat.gob.pe/ol-ti-itemision-otroscpe-
+gem-beta/billService?wsdl 
+Servicio Beta: Es un servicio de pruebas alternativo, a fin de que los contribuyentes puedan 
+realizar pruebas de manera paralela o previa al proceso en producción. 
+  
+ENVIO A SUNAT (PRODUCCION) 
+  
+Servicio Factura Electrónica 
+ 
+https://e-factura.sunat.gob.pe/ol-ti-
+itcpfegem/billService?wsdl 
+ 
+Servicio DDJJ Boletos aéreos https://e-factura.sunat.gob.pe/ol-ti-
+itcpfegem/billService?wsdl 
+ 
+Servicio Retención y Percepción 
+https://e-factura.sunat.gob.pe/ol-ti-itemision-
+otroscpe-gem/billService?wsdl 
+ 
+Servicio WEB en Producción: WEB Services que sirven para el envío de los comprobantes de 
+pago electrónicos 
+ 
+ 
+ 
+SERVICIOS WEB PARA CONSULTAS 
+WS de consultas de validez y 
+verificación de facturas electrónicas 
+https://e-factura.sunat.gob.pe/ol-it-
+wsconsvalidcpe/billValidService?wsdl 
+WS de consulta de CDR y estado de 
+envío 
+https://e-factura.sunat.gob.pe/ol-it-
+wsconscpegem/billConsultService?wsdl 
+ 
+Servicio Web para consultas: Es un servicio automático de consulta de validez del documento 
+electrónico (XML), así como del estado del envío de estos. 
+
+--- PAGE 2 ---
+ 

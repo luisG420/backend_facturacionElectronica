@@ -1,0 +1,60 @@
+{
+  "name": "thanix-facturacion-api",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "worker": "node src/worker.js",
+    "db:migrate": "node scripts/migrate.js",
+    "fiscal:reconcile": "node scripts/reconcile-fiscal.js",
+    "correo:verificar": "node scripts/verify-mail.js",
+    "setup": "node scripts/setup.js",
+    "test": "node --test tests/unit.test.js tests/xml.test.js tests/sunat.test.js tests/document-bundle.test.js tests/document-pdf.test.js tests/company-logo.test.js tests/company-letterhead.test.js tests/identity-lookup.test.js tests/request-handling.test.js tests/proformas.test.js tests/deliveries.test.js tests/whatsapp.test.js",
+    "test:integration": "node --test tests/integration.test.js tests/proformas.integration.test.js tests/deliveries.integration.test.js",
+    "test:entregas": "node --test tests/deliveries.test.js tests/deliveries.integration.test.js",
+    "test:whatsapp": "node --test tests/whatsapp.test.js tests/deliveries.integration.test.js",
+    "test:proformas": "node --test tests/proformas.test.js tests/proformas.integration.test.js",
+    "check": "node scripts/check.js",
+    "test:docs": "node --test tests/documentation.test.js",
+    "test:pdf-personalizado": "node --test tests/document-pdf.test.js tests/document-bundle.test.js tests/deliveries.integration.test.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.8.11",
+    "adm-zip": "^0.6.1",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "decimal.js": "^10.6.0",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "fast-xml-parser": "^5.3.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.4.0",
+    "mysql2": "^3.15.0",
+    "nodemailer": "^10.6.0",
+    "pdf-lib": "1.17.1",
+    "pdfkit": "^0.17.2",
+    "pino": "^9.9.0",
+    "pino-http": "^10.5.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.5",
+    "swagger-ui-express": "^5.0.1",
+    "whatsapp-web.js": "1.34.8",
+    "xml-crypto": "^6.1.2",
+    "xmlbuilder2": "^4.0.3",
+    "xmllint-wasm": "^5.3.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
+    "ajv": "^8.20.0",
+    "prettier": "^3.9.9",
+    "supertest": "^7.1.4"
+  }
+}

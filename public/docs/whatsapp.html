@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Thanix · Vincular WhatsApp</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f8;
+        color: #163247;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 920px;
+        margin: 50px auto;
+        padding: 0 24px;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        color: #087b65;
+      }
+      h1 {
+        margin: 10px 0;
+        font-size: 30px;
+        line-height: 1.2;
+      }
+      p {
+        color: #526577;
+      }
+      .panel {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 32px;
+        background: white;
+        border: 1px solid #dce5eb;
+        border-radius: 18px;
+        padding: 30px;
+        margin-top: 28px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin: 18px 0 6px;
+        font-size: 14px;
+      }
+      input {
+        width: 100%;
+        padding: 11px 12px;
+        font: inherit;
+        border: 1px solid #bdcbd5;
+        border-radius: 8px;
+      }
+      input:focus {
+        outline: 3px solid #d0f2e7;
+        border-color: #087b65;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 24px;
+      }
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 11px 15px;
+        font: 600 14px system-ui;
+        cursor: pointer;
+        background: #087b65;
+        color: white;
+      }
+      button.secondary {
+        background: #eaf0f4;
+        color: #163247;
+      }
+      button.danger {
+        background: white;
+        color: #ae2938;
+        border: 1px solid #e6c4ca;
+      }
+      button:disabled {
+        cursor: wait;
+        opacity: 0.5;
+      }
+      .qr {
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #f7faf9;
+        border: 1px dashed #b8d7ce;
+        border-radius: 12px;
+        padding: 14px;
+        text-align: center;
+      }
+      .qr img {
+        width: 290px;
+        height: 290px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .qr p {
+        font-size: 14px;
+        max-width: 270px;
+      }
+      .status {
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 20px;
+        padding: 6px 12px;
+        background: #e4f3ed;
+        color: #076348;
+        display: inline-block;
+        margin-top: 12px;
+      }
+      #message {
+        margin-top: 22px;
+        padding: 14px 16px;
+        border-radius: 9px;
+        background: #eaf0f4;
+        white-space: pre-line;
+      }
+      small {
+        display: block;
+        color: #607484;
+        margin-top: 9px;
+      }
+      a {
+        color: #087b65;
+      }
+      @media (max-width: 720px) {
+        main {
+          margin: 25px auto;
+        }
+        .panel {
+          grid-template-columns: 1fr;
+          padding: 22px;
+          gap: 22px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">THANIX · ENTREGA DE DOCUMENTOS</div>
+      <h1>Vincula el WhatsApp de tu empresa</h1>
+      <p>
+        Escanea el código con tu teléfono para permitir que el sistema envíe los
+        comprobantes automáticamente.
+      </p>
+      <div class="panel">
+        <form id="form" autocomplete="off">
+          <label for="company">ID de empresa</label>
+          <input
+            id="company"
+            value="1"
+            inputmode="numeric"
+            pattern="[1-9][0-9]{0,15}"
+            required
+          />
+          <label for="token">Token de acceso</label>
+          <input
+            id="token"
+            type="password"
+            autocomplete="off"
+            placeholder="Pega tu token de acceso"
+            required
+          />
+          <small
+            >Utiliza una sesión de facturador o administrador de esta empresa, o
+            de superadministrador. El token se conserva sólo mientras esta
+            página está abierta.</small
+          >
+          <div class="actions">
+            <button id="connect" type="submit">Conectar WhatsApp</button>
+            <button id="refresh" type="button" class="secondary">
+              Consultar estado
+            </button>
+            <button id="disconnect" type="button" class="danger">
+              Desvincular
+            </button>
+          </div>
+          <div id="status" class="status">Sin consultar</div>
+          <small id="phone"></small>
+        </form>
+        <div class="qr">
+          <img
+            id="qr"
+            hidden
+            alt="Código QR para vincular el WhatsApp de esta empresa"
+          />
+          <p id="qrHelp">
+            Pulsa Conectar WhatsApp. Después abre WhatsApp en el teléfono →
+            Dispositivos vinculados → Vincular dispositivo.
+          </p>
+        </div>
+      </div>
+      <div id="message" role="status">
+        La conexión es independiente para cada empresa. Esta página no envía
+        mensajes por sí misma.
+      </div>
+      <p><a href="/docs/">Volver a Swagger</a></p>
+    </main>
+    <script type="module" src="/docs/recursos/whatsapp-panel.js"></script>
+  </body>
+</html>

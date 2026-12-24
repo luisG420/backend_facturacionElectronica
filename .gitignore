@@ -1,0 +1,11 @@
+node_modules/
+storage/whatsapp/
+.wwebjs_auth/
+.wwebjs_cache/
+.env
+.env.*
+!.env.example
+logs/
+tmp/
+coverage/
+*.log

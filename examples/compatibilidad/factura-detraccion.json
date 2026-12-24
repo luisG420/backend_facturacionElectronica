@@ -1,0 +1,36 @@
+{
+  "tipo": "01",
+  "serieId": "1",
+  "fechaEmision": "2026-11-19",
+  "moneda": "PEN",
+  "tipoOperacion": "1001",
+  "receptor": {
+    "tipoDocumento": "6",
+    "numeroDocumento": "20100066603",
+    "razonSocial": "CLIENTE SAC"
+  },
+  "items": [
+    {
+      "descripcion": "Servicio",
+      "unidad": "ZZ",
+      "cantidad": "1",
+      "valorUnitario": "1000",
+      "afectacionIgv": "10"
+    }
+  ],
+  "pago": {
+    "modalidad": "CREDITO",
+    "cuotas": [
+      {
+        "monto": "1132.80",
+        "fecha": "2099-01-01"
+      }
+    ]
+  },
+  "detraccion": {
+    "codigoBienServicio": "030",
+    "porcentaje": "4",
+    "cuentaBancoNacion": "00012345678",
+    "medioPago": "001"
+  }
+}

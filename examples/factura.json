@@ -1,0 +1,25 @@
+{
+  "tipo": "01",
+  "serieId": "1",
+  "fechaEmision": "2026-11-19",
+  "moneda": "PEN",
+  "tipoOperacion": "0101",
+  "receptor": {
+    "tipoDocumento": "6",
+    "numeroDocumento": "20100066603",
+    "razonSocial": "CLIENTE SAC"
+  },
+  "detalles": [
+    {
+      "descripcion": "Servicio",
+      "unidad": "ZZ",
+      "cantidad": "1",
+      "valorUnitario": "100",
+      "afectacionIgv": "10"
+    }
+  ],
+  "pago": {
+    "modalidad": "CONTADO",
+    "cuotas": []
+  }
+}

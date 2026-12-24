@@ -1,0 +1,443 @@
+/* Presentación de la documentación, independiente del contrato HTTP. */
+:root {
+  --tinta: #192c45;
+  --secundario: #526478;
+  --borde: #dbe3ec;
+  --acento: #0b766e;
+  --fondo: #f4f7fa;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family:
+    Segoe UI,
+    Arial,
+    sans-serif;
+}
+.thanix-header {
+  background: #15293f;
+  border-bottom: 4px solid #16a394;
+  color: white;
+}
+.thanix-nav {
+  max-width: 1280px;
+  margin: auto;
+  padding: 22px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.thanix-brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 750;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+.thanix-brand span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: #bcd1e0;
+  margin-top: 5px;
+  font-weight: 400;
+}
+.thanix-nav nav {
+  display: flex;
+  gap: 26px;
+}
+.thanix-nav nav a {
+  font-size: 14px;
+  color: #e2edf4;
+  text-decoration: none;
+}
+.thanix-nav nav a:hover {
+  text-decoration: underline;
+}
+.swagger-ui {
+  color: var(--tinta);
+  font-family:
+    Segoe UI,
+    Arial,
+    sans-serif;
+}
+.swagger-ui .topbar {
+  display: none;
+}
+.swagger-ui .wrapper {
+  max-width: 1280px;
+  padding: 0 32px;
+}
+.swagger-ui .information-container.wrapper {
+  padding-top: 4px;
+}
+.swagger-ui .info {
+  margin: 34px 0 28px;
+}
+.swagger-ui .info .title {
+  font-size: 30px;
+  color: var(--tinta);
+  letter-spacing: -0.5px;
+}
+.swagger-ui .info .title small {
+  background: #0b766e;
+}
+.swagger-ui .info .description {
+  background: white;
+  border: 1px solid var(--borde);
+  padding: 20px 26px;
+  border-radius: 10px;
+  margin-top: 24px;
+}
+.swagger-ui .info .description h3 {
+  font-size: 18px;
+  margin: 24px 0 12px;
+  color: var(--tinta);
+}
+.swagger-ui .info .description h3:first-child {
+  margin-top: 8px;
+}
+.swagger-ui .info p,
+.swagger-ui .info li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #364c62;
+}
+.swagger-ui .info li {
+  margin-bottom: 6px;
+}
+.swagger-ui .info a {
+  color: var(--acento);
+}
+.swagger-ui .scheme-container {
+  background: white;
+  padding: 20px 0;
+  box-shadow: none;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+.swagger-ui .btn.authorize {
+  color: var(--acento);
+  border-color: var(--acento);
+}
+.swagger-ui .btn.authorize svg {
+  fill: var(--acento);
+}
+.swagger-ui .filter .operation-filter-input {
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin: 18px 0;
+  width: 100%;
+}
+.swagger-ui .opblock-tag {
+  font-size: 22px;
+  padding: 20px 12px;
+  border-bottom: 1px solid var(--borde);
+}
+.swagger-ui .opblock-tag small {
+  font-size: 13px;
+  color: var(--secundario);
+  line-height: 1.5;
+  padding: 0 20px;
+}
+.swagger-ui .opblock {
+  border-radius: 7px;
+  margin: 0 0 12px;
+  box-shadow: none;
+}
+.swagger-ui .opblock .opblock-summary {
+  padding: 10px;
+  gap: 8px;
+}
+.swagger-ui .opblock .opblock-summary-path {
+  font-size: 15px;
+  font-family: Consolas, monospace;
+}
+.swagger-ui .opblock .opblock-summary-description {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.swagger-ui .opblock-description-wrapper {
+  padding: 18px 24px;
+}
+.swagger-ui .opblock-description-wrapper p,
+.swagger-ui .opblock-description-wrapper li {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #273f55;
+}
+.swagger-ui .opblock-description-wrapper p {
+  margin: 8px 0 14px;
+}
+.swagger-ui .opblock-description-wrapper li {
+  margin: 4px 0;
+}
+.swagger-ui .opblock .opblock-section-header {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 15px 24px;
+  box-shadow: none;
+  border-top: 1px solid var(--borde);
+}
+.swagger-ui .opblock .opblock-section-header h4 {
+  font-size: 16px;
+}
+.swagger-ui .responses-wrapper .responses-inner {
+  padding: 20px 24px;
+}
+.swagger-ui .parameters-container {
+  padding-bottom: 10px;
+}
+.swagger-ui table {
+  line-height: 1.6;
+}
+.swagger-ui table thead tr th {
+  font-size: 13px;
+  color: var(--secundario);
+  padding: 10px 10px 12px 0;
+}
+.swagger-ui table tbody tr td {
+  padding: 14px 10px 14px 0;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(190, 203, 217, 0.55);
+}
+.swagger-ui .response-col_status {
+  font-weight: 700;
+  color: var(--tinta);
+  width: 72px;
+}
+.swagger-ui .response-col_links {
+  min-width: 88px;
+}
+.swagger-ui .response-col_description__inner p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.swagger-ui .markdown table {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  width: 100%;
+  margin: 12px 0 22px;
+}
+.swagger-ui .markdown table th,
+.swagger-ui .markdown table td {
+  padding: 9px 12px;
+  line-height: 1.55;
+}
+.swagger-ui .parameter__name {
+  font-size: 14px;
+}
+.swagger-ui .parameter__name.required:after {
+  content: "obligatorio";
+}
+.swagger-ui .parameter__name.required span {
+  font-size: 12px;
+}
+.swagger-ui .parameters-col_description {
+  min-width: 55%;
+}
+.swagger-ui .model {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.swagger-ui .model-box {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 14px;
+}
+.swagger-ui .model-title {
+  font-size: 14px;
+}
+.swagger-ui .model .property.primitive {
+  font-size: 13px;
+}
+.swagger-ui .highlight-code {
+  border-radius: 7px;
+}
+.swagger-ui .highlight-code pre {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  max-height: 520px;
+  overflow: auto;
+}
+.swagger-ui textarea {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 170px;
+  border-radius: 6px;
+}
+.swagger-ui select {
+  font-size: 13px;
+  border-radius: 5px;
+  max-width: 100%;
+}
+.swagger-ui .btn {
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 5px;
+}
+.swagger-ui .btn.execute {
+  background: #0b766e;
+  border-color: #0b766e;
+}
+.swagger-ui .dialog-ux .modal-ux {
+  border-radius: 12px;
+}
+.swagger-ui .dialog-ux .modal-ux-header h3 {
+  font-size: 20px;
+}
+.guide {
+  max-width: 1100px;
+  margin: 34px auto 70px;
+  padding: 0 30px;
+}
+.guide h1 {
+  font-size: 34px;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+.guide .lead {
+  color: var(--secundario);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.guide .grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 30px;
+  margin-top: 30px;
+}
+.guide aside {
+  align-self: start;
+  position: sticky;
+  top: 20px;
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  padding: 18px;
+}
+.guide aside a {
+  display: block;
+  padding: 9px 0;
+  color: var(--tinta);
+  font-size: 14px;
+  text-decoration: none;
+}
+.guide article section {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  scroll-margin-top: 20px;
+}
+.guide h2 {
+  font-size: 21px;
+  margin: 0 0 15px;
+}
+.guide h3 {
+  font-size: 16px;
+  margin-top: 22px;
+}
+.guide p,
+.guide li {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.guide a {
+  color: var(--acento);
+}
+.guide pre {
+  overflow: auto;
+  background: #192c45;
+  color: #edf5fb;
+  padding: 18px;
+  border-radius: 7px;
+  line-height: 1.65;
+  font-size: 13px;
+}
+.guide code {
+  font-family: Consolas, monospace;
+}
+.guide table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.guide td,
+.guide th {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.guide th {
+  color: var(--secundario);
+}
+.guide .callout {
+  border-left: 4px solid var(--acento);
+  padding: 12px 16px;
+  background: #edf7f5;
+  border-radius: 0 6px 6px 0;
+}
+@media (max-width: 800px) {
+  .thanix-nav {
+    padding: 18px 20px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .thanix-nav nav {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .swagger-ui .wrapper {
+    padding: 0 15px;
+  }
+  .swagger-ui .info .title {
+    font-size: 25px;
+  }
+  .swagger-ui .info .description {
+    padding: 16px;
+  }
+  .swagger-ui .opblock .opblock-summary {
+    flex-wrap: wrap;
+  }
+  .swagger-ui .opblock .opblock-summary-description {
+    flex-basis: 100%;
+    padding-left: 4px;
+  }
+  .swagger-ui .opblock-tag small {
+    display: none;
+  }
+  .swagger-ui .opblock-description-wrapper,
+  .swagger-ui .responses-wrapper .responses-inner {
+    padding: 16px;
+  }
+  .guide {
+    padding: 0 16px;
+  }
+  .guide .grid {
+    grid-template-columns: 1fr;
+  }
+  .guide aside {
+    position: static;
+  }
+  .guide h1 {
+    font-size: 27px;
+  }
+  .guide article section {
+    padding: 20px;
+  }
+  .swagger-ui .opblock .opblock-summary-path {
+    font-size: 12px;
+  }
+}

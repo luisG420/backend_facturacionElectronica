@@ -1,0 +1,10 @@
+{
+  "fechaReferencia": "2026-11-19",
+  "detalles": [
+    {
+      "documentoId": "1",
+      "condicion": "ANULAR",
+      "motivo": "No entregado al cliente"
+    }
+  ]
+}

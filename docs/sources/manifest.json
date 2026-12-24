@@ -1,0 +1,273 @@
+[
+  {
+    "file": "anexoI-114-2019.pdf",
+    "sha256": "fa1619692dae460be576ce634ff7cab20782ede951a66c4bd8502babb1eace75",
+    "pages": 8
+  },
+  {
+    "file": "anexoXIII-1-B-114-2019 (1).pdf",
+    "sha256": "7aa28de4ebd6f541bbe02564a53eadab57b1646c5836a23727d998aad237c0f8",
+    "pages": 8
+  },
+  {
+    "file": "Archivos XSD (1).zip",
+    "sha256": "5cac9d9353521340fbc15d23f465a4946b004535b9ff411541c87da01694dbd5",
+    "entries": [
+      "Archivos XSD/",
+      "Archivos XSD/2.0/",
+      "Archivos XSD/2.0/common/",
+      "Archivos XSD/2.0/common/CCTS_CCT_SchemaModule-2.0.xsd",
+      "Archivos XSD/2.0/common/CodeList_CurrencyCode_ISO_7_04.xsd",
+      "Archivos XSD/2.0/common/CodeList_LanguageCode_ISO_7_04.xsd",
+      "Archivos XSD/2.0/common/CodeList_MIMEMediaTypeCode_IANA_7_04.xsd",
+      "Archivos XSD/2.0/common/CodeList_UnitCode_UNECE_7_04.xsd",
+      "Archivos XSD/2.0/common/UBL-CommonAggregateComponents-2.0.xsd",
+      "Archivos XSD/2.0/common/UBL-CommonBasicComponents-2.0.xsd",
+      "Archivos XSD/2.0/common/UBL-CommonExtensionComponents-2.0.xsd",
+      "Archivos XSD/2.0/common/UBL-CoreComponentParameters-2.0.xsd",
+      "Archivos XSD/2.0/common/UBL-ExtensionContentDatatype-2.0.xsd",
+      "Archivos XSD/2.0/common/UBL-QualifiedDatatypes-2.0.xsd",
+      "Archivos XSD/2.0/common/UBLPE-SunatAggregateComponents-1.0.xsd",
+      "Archivos XSD/2.0/common/UBLPE-SunatAggregateComponents-1.1.xsd",
+      "Archivos XSD/2.0/common/UnqualifiedDataTypeSchemaModule-2.0.xsd",
+      "Archivos XSD/2.0/common/xmldsig-core-schema.xsd",
+      "Archivos XSD/2.0/maindoc/",
+      "Archivos XSD/2.0/maindoc/UBLPE-ApplicationResponse-1.0.xsd",
+      "Archivos XSD/2.0/maindoc/UBLPE-CreditNote-1.0.xsd",
+      "Archivos XSD/2.0/maindoc/UBLPE-DebitNote-1.0.xsd",
+      "Archivos XSD/2.0/maindoc/UBLPE-Invoice-1.0.xsd",
+      "Archivos XSD/2.0/maindoc/UBLPE-Perception-1.0.xsd",
+      "Archivos XSD/2.0/maindoc/UBLPE-Retention-1.0.xsd",
+      "Archivos XSD/2.0/maindoc/UBLPE-SummaryDocuments-1.0.xsd",
+      "Archivos XSD/2.0/maindoc/UBLPE-VoidedDocuments-1.0.xsd",
+      "Archivos XSD/2.0/message.xml",
+      "Archivos XSD/2.0/message.xsl",
+      "Archivos XSD/2.0/validateAdditionalInformationSchema-beta.xsl",
+      "Archivos XSD/2.0/validateAdditionalInformationSchema.xsl",
+      "Archivos XSD/2.1/",
+      "Archivos XSD/2.1/common/",
+      "Archivos XSD/2.1/common/CCTS_CCT_SchemaModule-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-CommonAggregateComponents-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-CommonBasicComponents-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-CommonExtensionComponents-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-CommonSignatureComponents-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-CoreComponentParameters-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-ExtensionContentDataType-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-QualifiedDataTypes-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-SignatureAggregateComponents-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-SignatureBasicComponents-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-UnqualifiedDataTypes-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-XAdESv132-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-XAdESv141-2.1.xsd",
+      "Archivos XSD/2.1/common/UBL-xmldsig-core-schema-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/",
+      "Archivos XSD/2.1/maindoc/UBL-ApplicationResponse-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-AttachedDocument-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-AwardedNotification-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-BillOfLading-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-CallForTenders-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Catalogue-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-CatalogueDeletion-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-CatalogueItemSpecificationUpdate-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-CataloguePricingUpdate-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-CatalogueRequest-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-CertificateOfOrigin-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ContractAwardNotice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ContractNotice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-CreditNote-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-DebitNote-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-DespatchAdvice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-DocumentStatus-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-DocumentStatusRequest-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ExceptionCriteria-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ExceptionNotification-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Forecast-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ForecastRevision-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ForwardingInstructions-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-FreightInvoice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-FulfilmentCancellation-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-GoodsItemItinerary-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-GuaranteeCertificate-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-InstructionForReturns-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-InventoryReport-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Invoice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ItemInformationRequest-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Order-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-OrderCancellation-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-OrderChange-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-OrderResponse-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-OrderResponseSimple-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-PackingList-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-PriorInformationNotice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ProductActivity-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Quotation-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-ReceiptAdvice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Reminder-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-RemittanceAdvice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-RequestForQuotation-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-RetailEvent-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-SelfBilledCreditNote-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-SelfBilledInvoice-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Statement-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-StockAvailabilityReport-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Tender-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TendererQualification-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TenderReceipt-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TradeItemLocationProfile-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TransportationStatus-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TransportationStatusRequest-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TransportExecutionPlan-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TransportExecutionPlanRequest-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TransportProgressStatus-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TransportProgressStatusRequest-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TransportServiceDescription-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-TransportServiceDescriptionRequest-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-UnawardedNotification-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-UtilityStatement-2.1.xsd",
+      "Archivos XSD/2.1/maindoc/UBL-Waybill-2.1.xsd"
+    ]
+  },
+  {
+    "file": "Descarga aquí los Servicios WEB Disponibles - Incluye DDJJ de Boletos aéreos.pdf",
+    "sha256": "22ce8120b22d14488ff8762fa1aea0ff4e41f737e3b561d8a2b83b40c65222f0",
+    "pages": 2
+  },
+  {
+    "file": "Guia+elaboracion+datos+tributarios+recomendados+version+1.0+(ago2013).pdf",
+    "sha256": "1b68f30b197c55a3777fbaa4e9f49eeec69db8653421f039fd397a69e2f07b81",
+    "pages": 18
+  },
+  {
+    "file": "guia+xml+boleta+version 2-1+1+0_0_0 (2).pdf",
+    "sha256": "9b6ad6ee3ca1608739b6565f0a5dba0037b5d6c400483bd8eafa0c49db34a2b6",
+    "pages": 66
+  },
+  {
+    "file": "guia+xml+factura+version 2-1+1+0 (2)_0 (2) (1).pdf",
+    "sha256": "5cd43c9168e4f9700c162db2183e06875e143bce8998eb6af474448b07b2286d",
+    "pages": 102
+  },
+  {
+    "file": "guia+xml+factura+version 2-1+1+0 (2)_0 (2).pdf",
+    "sha256": "5cd43c9168e4f9700c162db2183e06875e143bce8998eb6af474448b07b2286d",
+    "pages": 102
+  },
+  {
+    "file": "guia+xml+nota de crédito+version 2-1+1+0_0_0 (2).pdf",
+    "sha256": "6ebba82492449ec492e37c990f7b118a52720ddd4014c618976aafed6b518458",
+    "pages": 50
+  },
+  {
+    "file": "guia+xml+nota de débito+version 2-1+1+0_0_0 (2).pdf",
+    "sha256": "d10dfd115325d9be8eec272b80bf4c1cf61dc37980025e5328a15a8706245571",
+    "pages": 49
+  },
+  {
+    "file": "GUIA_Resumen_de_Boletas_11-01-2018 (2)_2_0 (1)_0.pdf",
+    "sha256": "2d16cd5d9dfd2905e1eaa896fbb23ab46f003019aa255db9d7e8168190c58055",
+    "pages": 34
+  },
+  {
+    "file": "guia_resumen_de_contingencia_0.pdf",
+    "sha256": "0b7b9c5e6669cbe2f91859c49b5fcdfb1d537d1f7936602294f2a13ffb4e032d",
+    "pages": 18
+  },
+  {
+    "file": "Listado de observaciones que migran a Error_0 (1).xlsx",
+    "sha256": "3f72e791c7afa08412d99a42b6303023f36232868f5f520bd7b47b9f4a6986fd",
+    "sheets": {
+      "Factura2_0": 36,
+      "Percepciones1_0": 4,
+      "Retenciones1_0": 4,
+      "NotaCredito2_0": 22,
+      "NotaDebito2_0": 23
+    }
+  },
+  {
+    "file": "Listado de observaciones que migran a Error_0 (3).xlsx",
+    "sha256": "3f72e791c7afa08412d99a42b6303023f36232868f5f520bd7b47b9f4a6986fd",
+    "sheets": {
+      "Factura2_0": 36,
+      "Percepciones1_0": 4,
+      "Retenciones1_0": 4,
+      "NotaCredito2_0": 22,
+      "NotaDebito2_0": 23
+    }
+  },
+  {
+    "file": "Manual-de-Consulta-Integrada-de-Comprobante-de-Pago-por-ServicioWEB_v2_0.pdf",
+    "sha256": "9a008cb9f31249bdbc30b4d8244cbe46b8389aa5902066634b6d81beefaf14f8",
+    "pages": 13
+  },
+  {
+    "file": "manual_programador (1).pdf",
+    "sha256": "7ea4dc729d41949ef014282085e50b5bba5a291c7f619557ce009b78917f62c3",
+    "pages": 54
+  },
+  {
+    "file": "Manual_Servicios_Confirmacion_13012022 (1) (4).docx",
+    "sha256": "9b288e0fa3e48913fd0b5bb9102167b966350b1ac2da7714d61ee8cc0c92b564"
+  },
+  {
+    "file": "Reglas de validación - actualizado al 26.08.2026.xlsx",
+    "sha256": "cb5e871cfe3b81abea7faf25b156e5d35b21e8c4837979350919926612da73b6",
+    "sheets": {
+      "General ": 22,
+      "Firma": 594,
+      "Retenciones1_0": 103,
+      "Percepciones1_0": 118,
+      "Comunicación de Baja1_0": 53,
+      "Resumen Diario1_1": 170,
+      "Resumen de reversiones1_0": 41,
+      "Factura2_0": 929,
+      "Boleta2_0": 835,
+      "NotaCredito2_0": 490,
+      "NotaDebito2_0": 472,
+      "LiquidacionCompra2_0": 409,
+      "DAE-Adquirente2_0": 158,
+      "DAE-Operador2_0": 232,
+      "DAE-SEAE": 126,
+      "DOAE-Atribución": 109,
+      "CDR-OSE-Resumen": 84,
+      "CDR-OSE-Comprobante": 84,
+      "CódigosRetorno": 2080,
+      "Catálogos": 1265,
+      "Listados": 119,
+      "Parámetros": 28,
+      "Control de Cambios": 575
+    }
+  },
+  {
+    "file": "SUNAT_CPE_SSPP_TOKEN_Guia_operacion-Servicios (2)_1 (2).xlsx",
+    "sha256": "778ec027486a9246cd33611ddb2fd7053a102295b96ca9114bfccac333417189",
+    "sheets": {
+      "Listado Servic. Habilitados": 13,
+      "Especificacion REST-S1": 114,
+      "Especificacion REST-S2": 158,
+      "Especificacion REST-S3": 119,
+      "Especificacion REST - S3": 120
+    }
+  },
+  {
+    "file": "XSL Actualizado al 06092022 (1).zip",
+    "sha256": "03a8dec89d8beb008e1b565cb72d52980e8fb317670ed5353fade5de96a8f0b8",
+    "entries": [
+      "validaciones/",
+      "validaciones/ValidaExprRegAdqOtros-2.0.1.xsl",
+      "validaciones/ValidaExprRegAdquiriente-2.0.1.xsl",
+      "validaciones/ValidaExprRegBoleta-2.0.1.xsl",
+      "validaciones/ValidaExprRegFactura-2.0.1.xsl",
+      "validaciones/ValidaExprRegGuiaRemitente-2.0.1.xsl",
+      "validaciones/ValidaExprRegLiquidacion-2.0.1.xsl",
+      "validaciones/ValidaExprRegNC-2.0.1.xsl",
+      "validaciones/ValidaExprRegND-2.0.1.xsl",
+      "validaciones/ValidaExprRegOperador-2.0.1.xsl",
+      "validaciones/ValidaExprRegOtrosVoided-1.0.1.xsl",
+      "validaciones/ValidaExprRegPercepcion-1.0.2.xsl",
+      "validaciones/ValidaExprRegRetencion-1.0.3.xsl",
+      "validaciones/ValidaExprRegSummary-1.0.1.xsl",
+      "validaciones/ValidaExprRegSummary-1.1.0.xsl",
+      "validaciones/ValidaExprRegSummaryVoided-1.0.1.xsl"
+    ]
+  }
+]

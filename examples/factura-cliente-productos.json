@@ -1,0 +1,18 @@
+{
+  "tipo": "01",
+  "serieId": "1",
+  "clienteId": "1",
+  "fechaEmision": "2026-11-19",
+  "moneda": "PEN",
+  "tipoOperacion": "0101",
+  "detalles": [
+    {
+      "productoId": "1",
+      "cantidad": "1"
+    }
+  ],
+  "pago": {
+    "modalidad": "CONTADO",
+    "cuotas": []
+  }
+}

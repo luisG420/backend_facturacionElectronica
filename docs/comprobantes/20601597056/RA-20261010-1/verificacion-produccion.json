@@ -1,0 +1,152 @@
+{
+  "verificadoEn": "2026-10-12T09:49:33.975-05:00",
+  "ambiente": "PRODUCCION",
+  "empresaId": "1",
+  "factura": {
+    "documentoId": "2",
+    "numero": "FT01-2",
+    "estadoLocal": "ANULADO",
+    "consultaSunat": {
+      "codigo": "0003",
+      "descripcion": "El comprobante existe pero está de baja."
+    }
+  },
+  "comunicacionBaja": {
+    "documentoId": "3",
+    "numero": "RA-20261010-1",
+    "estadoLocal": "ACEPTADO",
+    "ticket": "202622183410315"
+  },
+  "cdr": {
+    "codigoRespuesta": "0",
+    "descripcion": "La Comunicacion de baja numero RA-20261010-1, ha sido aceptada",
+    "observaciones": [],
+    "hashSha256": "a8f53077b7b29eb970ec0df01e10454948191736e327dd149b5657a02cbc25eb"
+  },
+  "hashZipOriginal": "ea678d4766dfe6ab8264d9c958e1657fca78401961d6e7330da38fd61b849b43",
+  "envios": [
+    {
+      "envioId": "40",
+      "metodo": "sendSummary",
+      "ticket": null,
+      "codigoRespuesta": "SUNAT_UNCERTAIN",
+      "mensajeRespuesta": "Se agotó el tiempo de espera de 45 segundos en sendSummary; consulta el CDR antes de reenviar",
+      "fechaEnvio": "2026-10-10T12:46:27.357000-05:00",
+      "fechaRespuesta": "2026-10-10T12:47:12-05:00"
+    },
+    {
+      "envioId": "41",
+      "metodo": "getStatus",
+      "ticket": null,
+      "codigoRespuesta": "0001",
+      "mensajeRespuesta": "FT01-2: El comprobante existe y está aceptado.",
+      "fechaEnvio": "2026-10-12T09:30:15.244000-05:00",
+      "fechaRespuesta": "2026-10-12T09:30:15-05:00"
+    },
+    {
+      "envioId": "42",
+      "metodo": "sendSummary",
+      "ticket": null,
+      "codigoRespuesta": "SUNAT_UNCERTAIN",
+      "mensajeRespuesta": "Se agotó el tiempo de espera de 90 segundos en sendSummary; consulta el CDR antes de reenviar",
+      "fechaEnvio": "2026-10-12T09:30:15.528000-05:00",
+      "fechaRespuesta": "2026-10-12T09:31:45-05:00"
+    },
+    {
+      "envioId": "43",
+      "metodo": "getStatus",
+      "ticket": null,
+      "codigoRespuesta": "0001",
+      "mensajeRespuesta": "FT01-2: El comprobante existe y está aceptado.",
+      "fechaEnvio": "2026-10-12T09:43:05.023000-05:00",
+      "fechaRespuesta": "2026-10-12T09:43:05-05:00"
+    },
+    {
+      "envioId": "44",
+      "metodo": "sendSummary",
+      "ticket": "202622183410315",
+      "codigoRespuesta": null,
+      "mensajeRespuesta": null,
+      "fechaEnvio": "2026-10-12T09:43:05.472000-05:00",
+      "fechaRespuesta": "2026-10-12T09:43:05-05:00"
+    },
+    {
+      "envioId": "45",
+      "metodo": "getStatus",
+      "ticket": "202622183410315",
+      "codigoRespuesta": "SUNAT_UNCERTAIN",
+      "mensajeRespuesta": "Se agotó el tiempo de espera de 45 segundos en getStatus; consulta el CDR antes de reenviar",
+      "fechaEnvio": "2026-10-12T09:43:35.173000-05:00",
+      "fechaRespuesta": "2026-10-12T09:44:20-05:00"
+    },
+    {
+      "envioId": "46",
+      "metodo": "getStatus",
+      "ticket": "202622183410315",
+      "codigoRespuesta": "SUNAT_UNCERTAIN",
+      "mensajeRespuesta": "Se agotó el tiempo de espera de 45 segundos en getStatus; consulta el CDR antes de reenviar",
+      "fechaEnvio": "2026-10-12T09:44:32.316000-05:00",
+      "fechaRespuesta": "2026-10-12T09:45:17-05:00"
+    },
+    {
+      "envioId": "47",
+      "metodo": "getStatus",
+      "ticket": "202622183410315",
+      "codigoRespuesta": "SUNAT_UNCERTAIN",
+      "mensajeRespuesta": "Se agotó el tiempo de espera de 45 segundos en getStatus; consulta el CDR antes de reenviar",
+      "fechaEnvio": "2026-10-12T09:45:38.459000-05:00",
+      "fechaRespuesta": "2026-10-12T09:46:23-05:00"
+    },
+    {
+      "envioId": "48",
+      "metodo": "getStatus",
+      "ticket": "202622183410315",
+      "codigoRespuesta": "0",
+      "mensajeRespuesta": "La Comunicacion de baja numero RA-20261010-1, ha sido aceptada",
+      "fechaEnvio": "2026-10-12T09:47:05.705000-05:00",
+      "fechaRespuesta": "2026-10-12T09:47:06-05:00"
+    }
+  ],
+  "trabajos": [
+    {
+      "trabajoId": "10",
+      "tipoTrabajo": "ENVIAR",
+      "estado": "ERROR",
+      "intentos": 2,
+      "maxIntentos": 8,
+      "ultimoError": "RECONCILIATION_REQUIRED: Respuesta incierta: recupera el ticket del resumen o verifica el comprobante en SUNAT"
+    },
+    {
+      "trabajoId": "11",
+      "tipoTrabajo": "ENVIAR",
+      "estado": "ERROR",
+      "intentos": 1,
+      "maxIntentos": 8,
+      "ultimoError": "RECONCILIATION_REQUIRED: Respuesta incierta: recupera el ticket del resumen o verifica el comprobante en SUNAT"
+    },
+    {
+      "trabajoId": "12",
+      "tipoTrabajo": "ENVIAR",
+      "estado": "ERROR",
+      "intentos": 1,
+      "maxIntentos": 1,
+      "ultimoError": "SUNAT_UNCERTAIN: Se agotó el tiempo de espera de 90 segundos en sendSummary; consulta el CDR antes de reenviar"
+    },
+    {
+      "trabajoId": "13",
+      "tipoTrabajo": "ENVIAR",
+      "estado": "COMPLETADO",
+      "intentos": 1,
+      "maxIntentos": 1,
+      "ultimoError": null
+    },
+    {
+      "trabajoId": "14",
+      "tipoTrabajo": "CONSULTAR_TICKET",
+      "estado": "COMPLETADO",
+      "intentos": 4,
+      "maxIntentos": 1000,
+      "ultimoError": null
+    }
+  ]
+}

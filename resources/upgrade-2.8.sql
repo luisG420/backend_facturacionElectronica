@@ -1,0 +1,60 @@
+CREATE TABLE IF NOT EXISTS secuencias_proforma (
+  id_empresa BIGINT UNSIGNED NOT NULL,
+  correlativo BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (id_empresa),
+  CONSTRAINT fk_secuencia_proforma_empresa FOREIGN KEY (id_empresa) REFERENCES empresas(id_empresa)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS proformas (
+  id_proforma BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_empresa BIGINT UNSIGNED NOT NULL,
+  numero VARCHAR(30) NOT NULL,
+  correlativo BIGINT UNSIGNED NOT NULL,
+  estado ENUM('VIGENTE','ANULADA') NOT NULL DEFAULT 'VIGENTE',
+  version INT UNSIGNED NOT NULL DEFAULT 1,
+  fecha_emision DATE NOT NULL,
+  fecha_vencimiento DATE NULL,
+  moneda CHAR(3) NOT NULL,
+  total DECIMAL(18,2) NOT NULL,
+  snapshot JSON NOT NULL,
+  clave_creacion VARCHAR(120) NOT NULL,
+  hash_peticion CHAR(64) NOT NULL,
+  id_usuario BIGINT UNSIGNED NOT NULL,
+  motivo_anulacion VARCHAR(500) NULL,
+  fecha_creacion DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  fecha_actualizacion DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  PRIMARY KEY (id_proforma),
+  UNIQUE KEY uk_proforma_empresa_numero (id_empresa,numero),
+  UNIQUE KEY uk_proforma_empresa_clave (id_empresa,clave_creacion),
+  UNIQUE KEY uk_proforma_empresa_id (id_empresa,id_proforma),
+  CONSTRAINT fk_proforma_empresa FOREIGN KEY (id_empresa) REFERENCES empresas(id_empresa),
+  CONSTRAINT fk_proforma_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS envios_proforma (
+  id_envio_proforma BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_empresa BIGINT UNSIGNED NOT NULL,
+  id_proforma BIGINT UNSIGNED NOT NULL,
+  version_proforma INT UNSIGNED NOT NULL,
+  clave VARCHAR(120) NOT NULL,
+  hash_peticion CHAR(64) NOT NULL,
+  destinatario VARCHAR(254) NOT NULL,
+  asunto VARCHAR(255) NOT NULL,
+  mensaje TEXT NOT NULL,
+  remitente VARCHAR(254) NOT NULL,
+  responder_a VARCHAR(254) NULL,
+  estado ENUM('ENVIANDO','ENVIADO','ERROR','INCIERTO') NOT NULL DEFAULT 'ENVIANDO',
+  message_id VARCHAR(255) NOT NULL,
+  codigo_error VARCHAR(80) NULL,
+  mensaje_error VARCHAR(500) NULL,
+  pdf MEDIUMBLOB NOT NULL,
+  hash_pdf CHAR(64) NOT NULL,
+  id_usuario BIGINT UNSIGNED NOT NULL,
+  fecha_creacion DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  fecha_respuesta DATETIME(6) NULL,
+  PRIMARY KEY (id_envio_proforma),
+  UNIQUE KEY uk_envio_proforma_clave (id_empresa,id_proforma,clave),
+  KEY ix_envio_proforma_estado (id_empresa,id_proforma,estado),
+  CONSTRAINT fk_envio_proforma FOREIGN KEY (id_empresa,id_proforma) REFERENCES proformas(id_empresa,id_proforma),
+  CONSTRAINT fk_envio_proforma_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
+) ENGINE=InnoDB;

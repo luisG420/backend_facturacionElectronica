@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thanix · Guía de integración</title>
+    <link rel="stylesheet" href="/docs/recursos/estilos.css" />
+  </head>
+  <body>
+    <header class="thanix-header">
+      <div class="thanix-nav">
+        <a class="thanix-brand" href="/docs/"
+          >THANIX<span>Facturación electrónica · API</span></a
+        >
+        <nav aria-label="Documentación">
+          <a href="/docs/">Explorar operaciones</a
+          ><a href="/openapi.json" download="thanix-openapi.json"
+            >Descargar contrato</a
+          ><a href="/salud">Estado del servicio</a>
+        </nav>
+      </div>
+    </header>
+    <main class="guide">
+      <h1>Integrar la facturación paso a paso</h1>
+      <p class="lead">
+        Autenticación, preparación de una empresa y emisión con seguimiento
+        fiscal.<br />Contrato en español · Express / MySQL · Versión 1.1
+      </p>
+      <div class="grid">
+        <aside aria-label="Índice">
+          <a href="#contrato">1. Convenciones</a
+          ><a href="#sesion">2. Iniciar sesión</a
+          ><a href="#empresa">3. Preparar la empresa</a
+          ><a href="#roles">4. Roles y equipo</a
+          ><a href="#emision">5. Emitir un comprobante</a
+          ><a href="#seguimiento">6. Consultar y descargar</a
+          ><a href="#errores">7. Tratar los errores</a
+          ><a href="#compatibilidad">8. Compatibilidad</a
+          ><a href="#expediente">9. Expediente en ZIP</a
+          ><a href="#logo">10. Logo de empresa</a
+          ><a href="#membrete">11. Papel membretado</a
+          ><a href="#identidad">12. Consultar RUC o DNI</a
+          ><a href="#clientes-inactivos">13. Recuperar clientes inactivos</a>
+        </aside>
+        <article>
+          <section id="contrato">
+            <h2>1. Convenciones del contrato</h2>
+            <p>
+              La dirección base de esta instalación es
+              <code id="direccion-api">/api/v1</code>. Cada operación en Swagger
+              muestra sus parámetros, campos obligatorios, restricciones, roles
+              y respuestas.
+            </p>
+            <ul>
+              <li>
+                Envía JSON con <code>Content-Type: application/json</code>.
+              </li>
+              <li>
+                Usa identificadores como texto y decimales como
+                <code>"100.00"</code>, para conservar precisión.
+              </li>
+              <li>
+                Las fechas fiscales usan <code>AAAA-MM-DD</code>, calculadas
+                para Lima. Las fechas con hora de las respuestas se muestran en
+                hora de Perú con zona explícita: por ejemplo,
+                <code>2026-10-10T11:38:38.889000-05:00</code>.
+                <code>-05:00</code> significa America/Lima (UTC-05:00).
+              </li>
+              <li>
+                En listados, <code>pagina</code> empieza en 1 y
+                <code>limite</code> admite de 1 a 100. No se devuelve un total
+                de registros.
+              </li>
+              <li>
+                La cabecera <code>X-Id-Solicitud</code> identifica una petición
+                y permite buscarla en los registros.
+              </li>
+            </ul>
+            <p>
+              Los valores de los ejemplos deben sustituirse por los de tu
+              instalación. Los códigos oficiales SUNAT y los identificadores
+              técnicos de roles y errores se conservan.
+            </p>
+          </section>
+          <section id="sesion">
+            <h2>2. Iniciar y mantener una sesión</h2>
+            <p>
+              <code>POST /autenticacion/iniciar-sesion</code> es público.
+              Utiliza las credenciales de una cuenta existente; las de la cuenta
+              inicial están en la configuración local.
+            </p>
+            <pre>
+{
+  "correo": "administrador@empresa.pe",
+  "contrasena": "TuClaveVigente"
+}</pre>
+            <p>
+              Un <strong>200</strong> devuelve <code>tokenAcceso</code>,
+              <code>tokenRenovacion</code> y <code>vigenciaEnSegundos</code>.
+              Envía el token de acceso en la cabecera:
+            </p>
+            <pre>Authorization: Bearer &lt;tokenAcceso&gt;</pre>
+            <p>
+              En Swagger pulsa <strong>Autorizar</strong> y pega sólo el token,
+              sin añadir «Bearer». La interfaz lo incorpora automáticamente.
+              Consulta <code>GET /autenticacion/perfil</code> para conocer tus
+              empresas y roles.
+            </p>
+            <p>
+              Renueva con <code>POST /autenticacion/renovar-sesion</code> y
+              <code>{"tokenRenovacion":"&lt;valor&gt;"}</code>. La renovación
+              rota la sesión: reemplaza ambos tokens; el anterior deja de ser
+              válido. <code>POST /autenticacion/cerrar-sesion</code> revoca la
+              sesión y devuelve <strong>204 sin cuerpo</strong>.
+            </p>
+          </section>
+          <section id="empresa">
+            <h2>3. Preparar una empresa para emitir</h2>
+            <ol>
+              <li>
+                El superadministrador crea la cuenta del administrador con
+                <code>POST /autenticacion/registrar-usuario</code>. Guarda el
+                <code>usuarioId</code> devuelto.
+              </li>
+              <li>
+                Crea la empresa con <code>POST /empresas</code>, incluyendo RUC,
+                razón social, dirección fiscal, ambiente y
+                <code>administradorId</code>.
+              </li>
+              <li>
+                Configura las credenciales de ese RUC y ambiente con
+                <code>PUT /empresas/{empresaId}/sunat/configuracion</code>. SOL
+                y OAuth son credenciales diferentes; OAuth permite la consulta
+                integrada.
+              </li>
+              <li>
+                Carga el certificado mediante
+                <code>POST /empresas/{empresaId}/sunat/certificados</code>. El
+                cuerpo contiene el archivo P12/PFX completo en Base64 y su
+                contraseña. Las respuestas devuelven metadatos; los secretos no
+                se exponen.
+              </li>
+              <li>
+                Verifica el contrato del plan en
+                <code>GET /empresas/{empresaId}/suscripcion</code>.
+              </li>
+              <li>
+                El administrador registra establecimientos y series con
+                <code>POST /empresas/{empresaId}/establecimientos</code> y
+                <code>POST /empresas/{empresaId}/series</code>.
+              </li>
+              <li>
+                Consulta
+                <code>GET /empresas/{empresaId}/sunat/preparacion</code> antes
+                de emitir.
+              </li>
+            </ol>
+            <p class="callout">
+              <code>listo: true</code> indica que la configuración local cumple
+              las comprobaciones de preparación. La habilitación del emisor y el
+              registro del certificado se verifican en SOL; la aceptación de
+              cada comprobante la confirma SUNAT en su CDR.
+            </p>
+            <p>
+              En BETA los comprobantes son de prueba. PRODUCCION utiliza el
+              servicio real, siempre que el RUC y su modalidad de emisión
+              permitan el envío directo implementado.
+            </p>
+          </section>
+          <section id="roles">
+            <h2>4. Roles y equipo</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rol</th>
+                  <th>Alcance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>FACTURADOR</td>
+                  <td>
+                    Emite facturas, boletas, notas, resúmenes y bajas; consulta
+                    archivos y crea o actualiza clientes y productos de su
+                    empresa.
+                  </td>
+                </tr>
+                <tr>
+                  <td>ADMIN_EMPRESA</td>
+                  <td>
+                    Además administra su equipo, datos de empresa, series,
+                    establecimientos y desactiva clientes o productos.
+                  </td>
+                </tr>
+                <tr>
+                  <td>SUPERADMIN</td>
+                  <td>
+                    Acceso global. Crea empresas, gestiona SOL/OAuth y
+                    certificados, suspende o reactiva empresas y administra
+                    usuarios globales, planes y suscripciones.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              El administrador crea un facturador con
+              <code>POST /empresas/{empresaId}/usuarios/crear</code>:
+            </p>
+            <pre>
+{
+  "correo": "facturador@empresa.pe",
+  "contrasena": "CambiarClaveSegura123!",
+  "nombres": "Operador",
+  "apellidos": "Facturación",
+  "rol": "FACTURADOR"
+}</pre>
+            <p>
+              Para una cuenta ya existente, usa
+              <code>POST /empresas/{empresaId}/usuarios</code> con
+              <code>usuarioId</code> y <code>rol</code>. Cambiar una membresía
+              requiere <code>PUT /usuarios/{usuarioId}/rol</code> dentro de esa
+              empresa. Los privilegios se comprueban en cada petición.
+            </p>
+            <p>
+              Las operaciones de desactivación conservan historial. Dar de baja
+              un comprobante es una operación fiscal mediante resumen o
+              comunicación de baja, sujeta a la respuesta de SUNAT.
+            </p>
+          </section>
+          <section id="emision">
+            <h2>5. Emitir una factura</h2>
+            <p>
+              Usa <code>POST /empresas/{empresaId}/comprobantes</code> con una
+              serie activa de factura y una clave única de idempotencia, de 16 a
+              120 caracteres:
+            </p>
+            <pre>Clave-Idempotencia: venta-2026-000001</pre>
+            <pre>
+{
+  "tipo": "01",
+  "serieId": "1",
+  "fechaEmision": "AAAA-MM-DD",
+  "moneda": "PEN",
+  "tipoOperacion": "0101",
+  "receptor": {
+    "tipoDocumento": "6",
+    "numeroDocumento": "20100066603",
+    "razonSocial": "CLIENTE SAC"
+  },
+  "detalles": [{
+    "descripcion": "Servicio",
+    "unidad": "ZZ",
+    "cantidad": "1",
+    "valorUnitario": "100.00",
+    "afectacionIgv": "10"
+  }],
+  "pago": { "modalidad": "CONTADO", "cuotas": [] }
+}</pre>
+            <p>
+              Reemplaza la fecha por la fecha real admitida y el identificador
+              por una serie de tu empresa. <code>valorUnitario</code> se envía
+              <strong>sin IGV</strong>. Para este ejemplo, el backend calcula
+              base 100.00, IGV 18.00 y total 118.00.
+            </p>
+            <p>
+              <strong>202</strong> significa que el comprobante se guardó y
+              quedó en cola. Guarda <code>documento.documentoId</code>. Si
+              repites la misma clave y los mismos datos, recibes
+              <strong>200</strong> con <code>repetida: true</code>. La misma
+              clave con otros datos produce <strong>409</strong>.
+            </p>
+            <p>
+              La operación también ofrece ejemplos de boleta, notas de crédito y
+              débito, crédito con cuotas y detracción. Los resúmenes y bajas
+              tienen operaciones propias.
+            </p>
+          </section>
+          <section id="seguimiento">
+            <h2>6. Consultar el resultado y descargar archivos</h2>
+            <p>
+              Consulta
+              <code>GET /empresas/{empresaId}/documentos/{documentoId}</code>.
+              Devuelve <code>documento</code>, <code>envios</code>,
+              <code>trabajos</code> y <code>cdr</code>.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Interpretación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>GENERADO</td>
+                  <td>Guardado; pendiente de firma y procesamiento.</td>
+                </tr>
+                <tr>
+                  <td>FIRMADO</td>
+                  <td>
+                    XML firmado. Las series B necesitan un resumen aceptado.
+                  </td>
+                </tr>
+                <tr>
+                  <td>PENDIENTE_ENVIO</td>
+                  <td>
+                    Lote con ticket cuyo procesamiento aún debe consultarse.
+                  </td>
+                </tr>
+                <tr>
+                  <td>ACEPTADO / ACEPTADO_OBSERVADO</td>
+                  <td>
+                    SUNAT confirmó aceptación en el CDR; revisar observaciones
+                    cuando existan.
+                  </td>
+                </tr>
+                <tr>
+                  <td>RECHAZADO</td>
+                  <td>
+                    SUNAT rechazó el documento; consultar código y descripción
+                    del CDR.
+                  </td>
+                </tr>
+                <tr>
+                  <td>EXCEPCION</td>
+                  <td>
+                    Fallo operativo o transmisión incierta; revisar el último
+                    error del trabajo.
+                  </td>
+                </tr>
+                <tr>
+                  <td>ANULADO</td>
+                  <td>Baja o resumen de anulación aceptado por SUNAT.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Descarga
+              <code
+                >GET
+                /empresas/{empresaId}/documentos/{documentoId}/archivos/{tipoArchivo}</code
+              >. El tipo admite <code>xml</code>, <code>zip</code>,
+              <code>cdr</code>, <code>cdr-xml</code> o <code>pdf</code>.
+              Devuelve contenido binario, no JSON; un archivo aún no generado
+              devuelve 404.
+            </p>
+            <p>
+              Para series B, utiliza
+              <code>POST /empresas/{empresaId}/resumenes</code> con
+              <code>fechaReferencia</code> y <code>detalles</code> que
+              referencien documentos firmados. Para series F, la comunicación de
+              baja se crea en <code>POST /empresas/{empresaId}/bajas</code>.
+            </p>
+            <p>
+              Un rechazo fiscal conserva el documento. Si falta configuración,
+              corrígela antes de solicitar
+              <code>POST /documentos/{documentoId}/reintentar</code> dentro de
+              la empresa. Si se perdió una respuesta de envío, usa los
+              procedimientos de recuperación de CDR o de registro de ticket
+              documentados; revisa el historial antes de decidir una
+              retransmisión.
+            </p>
+            <p>
+              Si una factura o nota serie F en producción perdió la respuesta,
+              <code>reintentar</code> busca primero la CDR. Después de cinco
+              minutos desde el último envío incierto, consulta también el estado
+              del comprobante: sólo <code>0011</code> (no existe) permite
+              reenviar el mismo ZIP con el mismo número.
+              <code>recuperar-cdr</code> sólo consulta. Revisa
+              <code>envios</code>, <code>trabajos</code> y <code>cdr</code> para
+              conocer el resultado; la respuesta <code>enCola</code> aún no
+              confirma aceptación por SUNAT.
+            </p>
+          </section>
+          <section id="errores">
+            <h2>7. Tratar los errores</h2>
+            <pre>
+{
+  "error": {
+    "codigo": "VALIDATION_ERROR",
+    "mensaje": "Datos no válidos",
+    "idSolicitud": "identificador-de-la-peticion",
+    "detalles": []
+  }
+}</pre>
+            <table>
+              <thead>
+                <tr>
+                  <th>HTTP</th>
+                  <th>Acción del cliente</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>400 / 422</td>
+                  <td>
+                    Corrige JSON, parámetros o reglas del negocio. Los detalles
+                    señalan los campos.
+                  </td>
+                </tr>
+                <tr>
+                  <td>401</td>
+                  <td>Renueva la sesión vigente o inicia una nueva sesión.</td>
+                </tr>
+                <tr>
+                  <td>402</td>
+                  <td>
+                    Revisa suscripción y límites del plan con el administrador
+                    de plataforma.
+                  </td>
+                </tr>
+                <tr>
+                  <td>403</td>
+                  <td>Comprueba rol, membresía y estado de la empresa.</td>
+                </tr>
+                <tr>
+                  <td>404</td>
+                  <td>
+                    Comprueba identificador y empresa; para archivos, revisa el
+                    procesamiento.
+                  </td>
+                </tr>
+                <tr>
+                  <td>409</td>
+                  <td>
+                    Revisa estado actual, duplicados e idempotencia antes de
+                    repetir.
+                  </td>
+                </tr>
+                <tr>
+                  <td>429</td>
+                  <td>
+                    Respeta la cabecera Retry-After antes de volver a solicitar.
+                  </td>
+                </tr>
+                <tr>
+                  <td>500 / 503</td>
+                  <td>
+                    Conserva X-Id-Solicitud y revisa el servicio o dependencia
+                    indicada.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Cada operación muestra únicamente sus respuestas aplicables y sus
+              códigos de error. Los fallos del procesamiento asíncrono se
+              consultan en <code>trabajos</code>; un 202 previo no cambia
+              retroactivamente a 503.
+            </p>
+          </section>
+          <section id="compatibilidad">
+            <h2>8. Compatibilidad con integraciones actuales</h2>
+            <p>
+              Las rutas anteriores siguen funcionando con sus campos y
+              respuestas originales. Por ejemplo,
+              <code>/auth/login</code> admite <code>password</code> y devuelve
+              <code>accessToken</code>;
+              <code>/autenticacion/iniciar-sesion</code> admite
+              <code>contrasena</code> y devuelve <code>tokenAcceso</code>.
+            </p>
+            <p>
+              Ambos contratos utilizan las mismas cuentas, empresas, documentos,
+              permisos e idempotencia. Puedes migrar una integración por
+              operación. En la nueva ruta se aceptan también los nombres
+              antiguos de entrada, pero enviar ambos nombres para un mismo campo
+              se rechaza por ambigüedad.
+            </p>
+            <p>
+              <a href="/openapi.json">Contrato en español</a> ·
+              <a href="/openapi-compatibilidad.json"
+                >Contrato de compatibilidad</a
+              >
+              · <a href="/docs/">Abrir Swagger</a>
+            </p>
+          </section>
+          <section id="expediente">
+            <h2>9. Descargar el expediente en ZIP</h2>
+            <p>
+              En Swagger, abre
+              <strong>Descargar expediente del comprobante en ZIP</strong>.
+              Indica la empresa y el documento. Por ejemplo:
+              <code>GET /empresas/1/documentos/15/expediente</code>. Requiere el
+              token de acceso y permiso de consulta en la empresa.
+            </p>
+            <p>
+              Reúne el PDF y XML firmado, las constancias disponibles y los
+              documentos relacionados: comprobante original, notas de crédito y
+              débito, resúmenes de boletas y comunicaciones de baja. Para una
+              boleta informada por resumen, identifica el RC y su línea.
+            </p>
+            <p>
+              Guarda el archivo binario y revisa <code>indice.json</code>:
+              relaciona documentos, archivos, estados, hashes y pendientes.
+              <code>resumen-control.csv</code> facilita conciliar los importes y
+              periodos de emisión de cada factura y nota por separado.
+            </p>
+            <p>
+              <code>X-Expediente-Completo: false</code> indica que el ZIP tiene
+              respaldos pendientes. Un ticket permite seguir el procesamiento;
+              la aceptación se acredita con el CDR. La descarga lee los archivos
+              locales y genera las representaciones PDF que falten.
+            </p>
+          </section>
+          <section id="logo">
+            <h2>10. Logo de empresa</h2>
+            <p>
+              En Empresas, abre <strong>Subir logo de empresa</strong>, autoriza
+              la sesión y selecciona el archivo en el campo <code>logo</code>.
+              Acepta PNG, JPEG y WebP reales de hasta 2 MiB. La carga requiere
+              un administrador de la empresa o superadministrador.
+            </p>
+            <p>
+              Ruta: <code>POST /empresas/1/logo</code>, con
+              <code>multipart/form-data</code>. Desde el navegador, envía
+              FormData y Authorization; permite que el navegador cree el
+              Content-Type y su boundary.
+            </p>
+            <p>
+              <code>GET /empresas/1/logo?formato=base64</code> devuelve una
+              <code>dataUrl</code> para la vista previa autenticada. La imagen
+              binaria y la consulta Base64 requieren JWT. Los PDF y expedientes
+              incorporan el logo actual al generarse.
+            </p>
+          </section>
+          <section id="membrete">
+            <h2>11. Papel membretado como fondo</h2>
+            <p>
+              En Empresas, utiliza
+              <strong>Subir papel membretado de empresa</strong>. Indica la
+              empresa y un archivo PNG, JPEG o WebP de hasta 10 MiB en el campo
+              <code>papelMembretado</code>. Las operaciones POST, GET, PUT y
+              DELETE están en <code>/empresas/1/papel-membretado</code>, con
+              JWT.
+            </p>
+            <p>
+              El fondo se aplica detrás de los datos en todas las páginas de los
+              PDF y de los expedientes. Configura
+              <code>margenSuperiorMm</code> (35 por defecto) y
+              <code>margenInferiorMm</code> (20 por defecto) para respetar el
+              encabezado y pie del diseño. Se recomienda una imagen A4 vertical
+              con el centro libre para la información del comprobante.
+            </p>
+            <p>
+              Administrador de la empresa y superadministrador pueden
+              modificarlo; los miembros pueden consultarlo. GET devuelve PNG y
+              <code>?formato=base64</code> añade una dataUrl para la vista
+              previa. Eliminarlo vuelve al PDF sin ese fondo, conservando el
+              logo y los archivos fiscales.
+            </p>
+          </section>
+          <section id="identidad">
+            <h2>12. Consultar razón social por RUC o DNI</h2>
+            <p>
+              En Swagger abre <strong>Consultas RUC y DNI</strong>. Autoriza tu
+              sesión Thanix, indica la empresa y el número del documento.
+              Utiliza
+              <code>GET /empresas/1/consultas/ruc/20601597056</code> para RUC o
+              <code>GET /empresas/1/consultas/dni/{dni}</code> para DNI. No se
+              envía cuerpo JSON.
+            </p>
+            <p>
+              La consulta RUC devuelve razón social, dirección, ubigeo y otros
+              datos disponibles. La consulta DNI devuelve nombres y apellidos,
+              con el nombre completo en <code>razonSocial</code>. El proveedor
+              es <a href="https://dniruc.apisperu.com/doc">APIS Perú</a>; el
+              token de ese servicio se configura únicamente en el servidor.
+            </p>
+            <p>
+              La consulta no registra al cliente. Selecciona los campos
+              <code>tipoDocumento</code>, <code>numeroDocumento</code> y
+              <code>razonSocial</code> para crearlo en Clientes, agregando
+              dirección y ubigeo cuando estén disponibles. Pueden consultar los
+              tres roles con acceso a la empresa. El límite es de 30 consultas
+              por minuto y usuario; un 404 indica que el proveedor no encontró
+              datos para ese número.
+            </p>
+          </section>
+          <section id="clientes-inactivos">
+            <h2>13. Recuperar clientes inactivos</h2>
+            <p>
+              DELETE de clientes realiza una baja lógica: conserva el ID, el
+              documento de identidad y las referencias históricas. El listado
+              normal muestra activos. Usa
+              <code>GET /empresas/1/clientes?estado=INACTIVO</code> para ver
+              desactivados o <code>estado=TODOS</code> para ver ambos estados.
+              Puedes consultar uno con <code>GET /empresas/1/clientes/1</code>.
+            </p>
+            <p>
+              Para reactivar el mismo cliente, un administrador de la empresa o
+              superadministrador envía
+              <code>PUT /empresas/1/clientes/1/estado</code> con
+              <code>{"estado":"ACTIVO"}</code>. El cliente conserva su ID y
+              vuelve a estar disponible para nuevas emisiones. INACTIVO lo
+              desactiva.
+            </p>
+            <p>
+              Si intentas registrar otra vez un documento ya reservado, el error
+              409 indica <code>CUSTOMER_INACTIVE</code> o
+              <code>CUSTOMER_EXISTS</code> e incluye el ID existente en
+              <code>error.detalles.clienteId</code>. Los comprobantes anteriores
+              conservan sus datos aunque cambie el estado del cliente.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <script src="/docs/recursos/direccion-api.js"></script>
+  </body>
+</html>
